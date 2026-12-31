@@ -5,6 +5,7 @@ import {
   getFirestore,
   persistentLocalCache,
   persistentMultipleTabManager,
+  type Firestore,
 } from 'firebase/firestore';
 import { getAuth, GoogleAuthProvider } from 'firebase/auth';
 
@@ -18,8 +19,10 @@ const firebaseConfig = {
 };
 
 const app = getApps().length > 0 ? getApp() : initializeApp(firebaseConfig);
+// 설교 화면(lib/repo-firestore.ts)이 쓰는 이름. 플래너는 아래 db/auth를 그대로 쓴다.
+export const firebaseApp = app;
 
-let db: any;
+let db: Firestore;
 if (typeof window !== 'undefined') {
   try {
     db = initializeFirestore(app, {

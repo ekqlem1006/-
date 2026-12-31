@@ -1,0 +1,13 @@
+# 배포에 올리지 않는 것: 비밀값, 캡처, 도구 폴더, 테스트와 백업
+.env*
+.serena
+renewal-proposal
+scripts
+tests
+docs
+*.backup.json
+*backup*
+sermons*.json
+.next
+node_modules
+renewal-captures

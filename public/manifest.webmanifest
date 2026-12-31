@@ -1,0 +1,11 @@
+{
+  "name": "설교 메모장",
+  "short_name": "설교 메모장",
+  "description": "설교 준비와 강단 원고",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#fffbf5",
+  "theme_color": "#7c2d12",
+  "lang": "ko",
+  "icons": [{ "src": "/icon.svg", "sizes": "any", "type": "image/svg+xml" }]
+}

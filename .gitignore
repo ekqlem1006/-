@@ -39,3 +39,7 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# 도구 폴더, 화면 캡처 (공개 저장소라 올리지 않음)
+.serena
+/renewal-captures

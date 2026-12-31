@@ -1,15 +1,16 @@
 @import "tailwindcss";
 
+/* 플래너(/planner)가 쓰는 기본 색 (밝은/어두운 화면). 설교 화면은 아래 .sermon-app에서 따로 정한다 */
 :root {
   --background: #ffffff;
   --foreground: #171717;
+  --font-sans: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", "Malgun Gothic", sans-serif;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-sans);
 }
 
 @media (prefers-color-scheme: dark) {
@@ -23,4 +24,56 @@ body {
   background: var(--background);
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
+}
+
+/* 설교 화면 */
+html:has(.sermon-app),
+html:has(.sermon-app) body {
+  background: #fffbf5;
+  color: #1c1917;
+  font-family: var(--font-sans);
+  -webkit-text-size-adjust: 100%;
+}
+
+.no-scrollbar { scrollbar-width: none; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
+
+/* 원고: 대지(h3) / 표 / 형광펜 */
+.sermon-doc { word-break: keep-all; overflow-wrap: anywhere; }
+.sermon-doc h3 {
+  font-size: 1.08em;
+  font-weight: 800;
+  color: #7c2d12;
+  margin: 1.1em 0 0.25em;
+  padding-left: 0.5em;
+  border-left: 3px solid #fdba74;
+}
+.sermon-doc h3:first-child { margin-top: 0.2em; }
+.pulpit-doc h3 { color: #fde68a; border-left-color: #b45309; }
+.sermon-table { border-collapse: collapse; margin: 8px 0; width: 100%; }
+.sermon-table td,
+.sermon-table th { border: 1px solid #d6d3d1; padding: 6px 10px; vertical-align: top; min-width: 60px; }
+.pulpit-doc .sermon-table td, .pulpit-doc .sermon-table th { border-color: #57534e; }
+
+.hl-yellow, .hl-green, .hl-pink, .hl-search { color: #171717; font-weight: 700; padding: 0 3px; border-radius: 3px; }
+.hl-yellow { background-color: #fde047; }
+.hl-green { background-color: #6ee7b7; }
+.hl-pink { background-color: #f9a8d4; }
+.hl-search { background-color: #fb923c; }
+
+.sermon-editor:empty::before { content: attr(data-placeholder); color: #a8a29e; pointer-events: none; }
+
+/* 인쇄·PDF: 원고만 */
+.print-only { display: none; }
+@media print {
+  html, body { background: #fff !important; }
+  .app-root { display: none !important; }
+  .print-only { display: block; }
+  @page { margin: 18mm 16mm; }
+  .sermon-print { font-size: 12pt; line-height: 1.8; color: #1c1917; }
+  .sermon-print h1 { font-size: 20pt; font-weight: 800; margin: 0 0 4pt; }
+  .sermon-print .meta { color: #57534e; font-size: 10pt; margin-bottom: 16pt; }
+  .sermon-print h3 { font-size: 13pt; font-weight: 800; color: #7c2d12; margin: 14pt 0 4pt; }
+  .sermon-print .sermon-table td { border: 1px solid #a8a29e; }
+  .sermon-print mark { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 }
